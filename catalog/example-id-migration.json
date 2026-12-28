@@ -1,0 +1,14 @@
+[
+  {"from": {"id": "dotnet-development", "scope": "global", "version": "1.0.0"}, "to": {"id": "engineering.dotnet-development.read", "scope": "global", "version": "1.0.0"}},
+  {"from": {"id": "test-strategy", "scope": "global", "version": "1.0.0"}, "to": {"id": "engineering.test-strategy.read", "scope": "global", "version": "1.0.0"}},
+  {"from": {"id": "architecture-analysis", "scope": "global", "version": "1.0.0"}, "to": {"id": "engineering.architecture-analysis.read", "scope": "global", "version": "1.0.0"}},
+  {"from": {"id": "implementation-planning", "scope": "global", "version": "1.0.0"}, "to": {"id": "engineering.implementation-planning.read", "scope": "global", "version": "1.0.0"}},
+  {"from": {"id": "java-development", "scope": "global", "version": "1.0.0"}, "to": {"id": "engineering.java-development.read", "scope": "global", "version": "1.0.0"}},
+  {"from": {"id": "operations.order_hardware", "scope": "global", "version": "1.0.0"}, "to": {"id": "operations.hardware.write", "scope": "global", "version": "1.0.0"}},
+  {"from": {"id": "people.leave_policy", "scope": "global", "version": "1.0.0"}, "to": {"id": "people.leave-policy.read", "scope": "global", "version": "1.0.0"}},
+  {"from": {"id": "operations.open_expenses", "scope": "global", "version": "1.0.0"}, "to": {"id": "operations.expenses.handoff", "scope": "global", "version": "1.0.0"}, "protocol": "deeplink"},
+  {"from": {"id": "mock.create_ticket", "scope": "global", "version": "1.0.0"}, "to": {"id": "operations.create-ticket.write", "scope": "global", "version": "1.0.0"}},
+  {"from": {"id": "mock.deploy_release", "scope": "global", "version": "1.0.0"}, "to": {"id": "operations.deploy-release.write", "scope": "global", "version": "1.0.0"}},
+  {"from": {"id": "mock.get_build_status", "scope": "global", "version": "1.0.0"}, "to": {"id": "operations.build-status.read", "scope": "global", "version": "1.0.0"}},
+  {"from": {"id": "mock.action_agent", "scope": "global", "version": "1.0.0"}, "to": {"id": "operations.action-assistant.handoff", "scope": "global", "version": "1.0.0"}}
+]

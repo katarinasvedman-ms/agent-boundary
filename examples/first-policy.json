@@ -1,0 +1,13 @@
+{
+  "scopes": ["global"],
+  "capability_versions": {
+    "operations.create-ticket.write": "1.0.0"
+  },
+  "callers": {
+    "demo-agent": {
+      "permissions": ["operations.write"],
+      "risk_tiers": ["general"],
+      "scopes": ["global"]
+    }
+  }
+}
