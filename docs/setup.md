@@ -8,7 +8,7 @@ is required.
 Use Python 3.13, PowerShell and pip 25.1+ from the repository root.
 Use a local checkout with write access for ignored `.artifacts/` evidence.
 Installation needs package-feed access; the example execution needs no
-network connection, model deployment, Azure identity or business system.
+network connection, model deployment, Azure identity or external system.
 Check prerequisites with `python --version` and `python -m pip --version`.
 Upgrade pip in a new environment if it does not support `--group dev`.
 
@@ -32,7 +32,7 @@ environment.
 The [capability contract](contract.md) uses canonical three-segment IDs,
 `(id, scope, version)` references and composite binding keys. The example
 catalog and deployment pins are synthetic; replace them through real review
-before connecting business systems.
+before connecting external systems.
 
 Validate all CR001-CR010 findings offline, retaining a report when desired:
 
@@ -60,7 +60,7 @@ python -m venv .venv-maf
 ```
 
 These checks use local signing keys, synthetic identities and mock HTTP
-transports. They do not authenticate to Azure or make business changes.
+transports. They do not authenticate to Azure or change external systems.
 They validate the implementation, not independent conformance or a production
 deployment. See [security and verification](security.md).
 Start with [your first policy](policies/first-policy.md) to configure an
@@ -73,7 +73,7 @@ The configurable single-request mode is documented in the policy guide.
 ## Configure your own deployment
 
 The custom gateway/verifier is the reference deployment, not a certified
-adapter for another gateway product. See [architecture](governance-design.md)
+adapter for another gateway implementation. See [architecture](governance-design.md)
 before choosing deployment boundaries or integrating an upstream gateway.
 
 There is no automatic cloud provisioning command. Supply your own Foundry
@@ -92,7 +92,7 @@ Key Vault signing key, Azure Table replay ledger and application hosting.
    gateway audiences, caller permissions and trust tiers. Supply a trusted
    approval integration before allowing real side effects.
 5. Prevent direct backend access that bypasses the verifier. Validate the
-   deployed trust boundaries independently before exposing business systems.
+   deployed trust boundaries independently before exposing external systems.
 
 The service entry point is:
 
@@ -120,7 +120,7 @@ Validate a configured catalog without contacting Azure:
 
 Add `--live` instead of `--offline` only when you explicitly intend to resolve
 the configured pins using your Azure CLI identity. Live validation does not
-publish versions or invoke business tools. Treat its output as private
+publish versions or execute capabilities. Treat its output as private
 operational data; the default output path is ignored.
 
 The optional decision model is configured under `selection` in `GOV_CONFIG`.

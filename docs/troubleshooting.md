@@ -12,7 +12,7 @@ selection or middleware callback. Hosted endpoints often return a generic
 | `Organisational scope denied` | Caller `scopes` includes the exact capability scope; explicit `[]` denies all | Restore a reviewed scope. Service `scopes` does not grant caller access |
 | `Trust tier denied` | Caller risk list includes capability risk; binding uses the right verified project tier | Correct reviewed risk/configuration, not the capability's risk label |
 | `require_approval`, no lease | Capability or privileged-side-effect policy requires approver | Supply a trusted exact-call approval integration. Demo `--approver` and hosted synthetic flags are not production workflows |
-| Invalid inputs / canonicalization | Input matches the pinned JSON Schema; no NaN, extra fields or changed arguments | Correct business input and obtain a new approval/lease for the corrected call |
+| Invalid inputs / canonicalization | Input matches the pinned JSON Schema; no NaN, extra fields or changed arguments | Correct capability input and obtain a new approval/lease for the corrected call |
 | `Lease rejected`, `Provider lease rejected` | Lease present, RS256 and expected key, unexpired, scope/version/pin/caller/task/input match | Obtain a valid new lease for the exact call. Never infer scope or reuse a changed token |
 | Missing lease on a read | Provider profile requires leases for **all** calls; direct ordinary reads follow policy | Use the matching profile issuer; do not weaken its lease floor |
 | Wrong signature/key | Immutable key-version URL and public key match at issuer/verifiers; token unmodified | Coordinate trusted key configuration. Do not accept unsigned or alternate-algorithm tokens |
@@ -40,11 +40,11 @@ selection or middleware callback. Hosted endpoints often return a generic
 `--expect` checks the configured decision and exits nonzero on mismatch.
 The suite requires an initially permitted caller; use `--scenario configured`
 when intentionally testing revoked or approval-required configuration.
-Do not feed production configuration or private business data to the example.
+Do not feed production configuration or private data to the example.
 
 ## Escalation information
 
 Keep the reference tuple, intended permission/scope, error category, policy
 and config revision, relevant lease ID and redacted audit outcome. Do not
-include tokens, signing material, credentials or customer data in repository
+include tokens, signing material, credentials or sensitive data in repository
 issues. A local passing test does not establish deployment conformance.

@@ -27,7 +27,7 @@ metadata; it does not depend on custom Toolbox-version metadata.
 ## Scoped identity (contract v2)
 
 The schema identifier is `urn:capability-registry:capability:2`.
-Business IDs have exactly three segments: `domain.capability.operation`,
+Capability IDs have exactly three segments: `domain.capability.operation`,
 for example `operations.build-status.read`. The domain is lowercase and
 matches the first segment; the final segment matches the declared operation
 (`read`, `write`, or `handoff`). Capability words may contain hyphens.
@@ -143,7 +143,7 @@ production approval.
 CR007-CR010 are nonfatal warnings. Owners must still address them; a
 warning-free lint is not a production approval. CR002 checks declared scope
 tokens and explicit markers; catalog owners must review semantic country/type
-references that cannot be inferred reliably from arbitrary business words.
+references that cannot be inferred reliably from arbitrary descriptions.
 
 Use `--report PATH` for all errors and warnings in JSON. `--quiet` requires a
 report, so diagnostics are not discarded. No live pin resolution is performed

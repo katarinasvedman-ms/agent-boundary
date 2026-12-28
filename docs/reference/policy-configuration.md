@@ -105,7 +105,7 @@ approval integration is a missing operator-supplied component, not a feature
 provided by this evaluator.
 
 This is fixed Python evaluation, not arbitrary YAML expressions or an
-ordering of customer-supplied rules. Do not weaken the default security floors
+ordering of configurable rules. Do not weaken the default security floors
 to make a failing example pass.
 
 ## Selection versus execution
@@ -142,7 +142,7 @@ request handling rather than produce a polished field-level diagnostic.
 
 `Runtime.audit` masks a fixed list of reserved token keys, prints JSON to
 stdout and retains at most 2,000 events. It does **not** redact arbitrary
-business inputs or provide a durable audit store/query API. The server
+capability inputs or provide a durable audit store/query API. The server
 telemetry exporter sends request spans, not a complete governance audit
 stream. Some early denials have no route-specific audit record.
 See [lifecycle](../policies/policy-lifecycle.md#audit-and-evidence).

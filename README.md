@@ -2,16 +2,16 @@
 
 **Governed capability discovery and execution for AI agents.**
 
-Agent Boundary is a customer-neutral Python solution accelerator for governing
-access to external tools, skills, agents and workflows. It separates an agent's
-local autonomy from the authority to invoke an external business capability.
+Agent Boundary is an architectural pattern with a Python reference
+implementation. It separates an agent's local autonomy from the authority to
+invoke external tools, skills, agents and workflows.
 
 ## Three-minute overview
 
-Agents can invoke business tools, but enterprises need precise control over
-which action a particular identity may perform, in which scope, with which
-inputs and approval. Agent Boundary places those checks at the execution
-boundary rather than asking a model to police itself.
+Agents can invoke external tools. Agent Boundary makes the authorization for
+those calls explicit: which action an identity may perform, in which scope,
+with which inputs and approval. It places checks at the execution boundary
+rather than asking a model to police itself.
 
 The central configuration experience has three parts: reviewed capability
 metadata, trusted caller grants, and deterministic execution policy.
@@ -19,7 +19,7 @@ Where required, an allowed action receives a scope-bound, single-use lease; a de
 action must not reach the backend. Separate runtime verifiers and redacted
 evidence support investigation without claiming independent certification.
 
-The solution answers three separate questions:
+The pattern separates three questions:
 
 - **What is available?** Contract metadata describes capabilities, ownership,
   applicability, lifecycle and approval.
@@ -45,7 +45,7 @@ execution boundary, not delegated to the agent's judgment.
 Agent planning, workspace edits and local sandbox commands remain subject to
 the host's own controls. Agent Boundary is not a sandbox or an automatic
 interceptor for every network request. Deployments must prevent direct
-business-system access that would bypass the governed route.
+external-system access that would bypass the governed route.
 
 The **custom gateway/verifier is the current reference implementation**.
 Its provider-facing profile demonstrates upstream/original-caller separation
@@ -58,11 +58,11 @@ trust-boundary and policy-flow diagrams.
 | --- | --- |
 | Read-only investigation | Restrict caller scope and risk; ordinary permitted reference reads can be lease-free |
 | Governed exception creation | Require a permission and exact-call lease before recording an exception |
-| Approval-required financial action | Require a trusted approver plus exact scope/input binding before execution |
+| Approval-required release action | Require a trusted approver plus exact scope/input binding before execution |
 
-These are illustrative patterns, not supplied customer integrations. The
-offline guide uses synthetic support-ticket creation; no financial connector
-or automated approval workflow is included.
+These are illustrative uses of the pattern. The offline guide uses synthetic
+support-ticket creation; it does not connect to a live system or provide an
+automated approval workflow.
 
 ## Components
 
@@ -75,7 +75,7 @@ or automated approval workflow is included.
 | `governance` | Approval policy, signed leases, execution assertions and replay protection |
 | `consumer` | Reference MAF consumer and deterministic demonstration endpoints |
 | `gateway` | Custom reference gateway and profile-specific lease verifier |
-| `mocks` | Deterministic tools and an A2A handoff without business side effects |
+| `mocks` | Deterministic tools and an A2A handoff without external side effects |
 | `tests` | Offline unit and in-process integration tests |
 
 ## Quick start
@@ -117,13 +117,13 @@ print(result.candidate_keys)  # Persist these exact (id, scope, version) referen
 
 Selection does not authorize or execute a tool call.
 
-## Adapting the accelerator
+## Adapting the reference implementation
 
 Replace the sample catalog and bindings with your own capabilities, explicit
 owners, reviews, deployment endpoints and immutable version pins. Configure
 trusted caller identities and their permissions separately from user input.
 Use separate Foundry projects for different trust tiers.
-Business IDs are `domain.capability.operation`; scope and semantic version
+Capability IDs are `domain.capability.operation`; scope and semantic version
 are separate identity fields. Organize Toolboxes by domain and AI Gateway
 ToolServers by role, with one searchable catalog across them, not a Toolbox
 per country. Use complete `(id, scope, version)` references in callers and
@@ -136,7 +136,7 @@ handoff, not a production approval authority. Integrate your own trusted
 approval system before exposing it to callers.
 
 The custom reference gateway supports direct forwarding and a provider-facing
-verifier profile using the same scoped capability identity. A gateway product
+verifier profile using the same scoped capability identity. Another gateway
 integration must separately establish the trusted upstream hop; the profile
 alone is not a complete alternative adapter or a certification.
 
@@ -153,17 +153,17 @@ alone is not a complete alternative adapter or a certification.
 | [Capability contract](docs/contract.md) | Scoped identity, bindings, selection and CR001-CR010 |
 | [Toolbox integration](docs/toolbox-conventions.md) | Immutable pins, trust tiers and transport boundaries |
 | [Security and verification](docs/security.md) | Deployment assumptions, independent verification and audit |
-| [Synthetic examples](mocks/README.md) | Local fixtures, not production business systems |
+| [Synthetic examples](mocks/README.md) | Local fixtures, not live external systems |
 
 `examples/runtime.example.json` documents the reference applications'
 configuration shape using placeholders. Internal work reports and operational
 evidence do not belong in the public documentation.
 
-## What you get and what you supply
+## Implementation and configuration responsibilities
 
 | Included today | Operator responsibility |
 | --- | --- |
-| Capability schema, synthetic catalog and metadata selection | Reviewed business capabilities and immutable deployment bindings |
+| Capability schema, synthetic catalog and metadata selection | Reviewed external capabilities and immutable deployment bindings |
 | Deterministic policy, signed leases and replay-aware verification | Trusted caller permissions, real approval authority and durable replay storage |
 | Custom gateway/verifier, SDK skill and MAF invocation adapters | Hosting, credentials, network controls and backend integration |
 | Offline implementation tests and synthetic walkthrough | Independent verification of the deployed trust boundaries |
@@ -175,7 +175,7 @@ by coordinated service restart, not a management UI or hot-reload feature.
 
 ## Scope and limitations
 
-This is an accelerator, not a packaged production service. It has no
+This is a reference implementation, not a packaged production service. It has no
 one-command Azure deployment, production approval UI, tenant onboarding or
 network-isolation configuration. The runtime examples use Azure Container
 Apps-compatible HTTP services, Key Vault signing and Azure Table replay
@@ -189,5 +189,5 @@ Offline tests validate the implementation; they are not independent
 conformance or production certification. Independent verification remains a
 separate responsibility from the implementation agent and its test results.
 
-Never commit credentials, private telemetry or customer data. No licence file
+Never commit credentials, private telemetry or sensitive data. No licence file
 is included; do not assume open-source reuse terms.

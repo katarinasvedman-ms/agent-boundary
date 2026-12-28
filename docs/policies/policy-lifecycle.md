@@ -32,7 +32,7 @@ remain operator responsibilities.
 | Owner | Maintain / prove |
 | --- | --- |
 | Agent developer | Use the governed route and exact reference; never derive grants from model output |
-| Capability owner | Business intent, input schema, permission, risk, review and immutable binding pins |
+| Capability owner | Capability intent, input schema, permission, risk, review and immutable binding pins |
 | Policy owner | Least-privilege caller identity/scope/risk grants and reviewed execution YAML |
 | Approver | Required approval for the exact tuple/inputs; no blanket agent autonomy grant |
 | Platform operator | Identity separation, no bypass, durable replay store, synchronized config rollout and evidence retention |
@@ -53,7 +53,7 @@ remain operator responsibilities.
    file, not an environment `policy_path` override.
 5. Test actual enforcement boundaries under separately authorized deployment
    verification. Local examples do not verify Entra, network controls or
-   business integrations.
+   external integrations.
 6. Retain the change decision and redacted execution evidence privately.
 
 Changing YAML in a checkout does not update a previously installed wheel.
@@ -115,7 +115,7 @@ Provider assertions are at most 30 seconds and bound to the lease digest.
 Signature verification alone does not consume a nonce. A failed call after
 consumption is not automatically retried with the same token. Atomic inserts
 must remain durable; replay rejection does not guarantee transactional
-exactly-once business effects if the business system has its own failures.
+exactly-once action effects if the external system has its own failures.
 
 ## Audit and evidence
 
@@ -128,14 +128,14 @@ sends server spans, not the complete audit-event list.
 Use exact ID/scope/version, caller/task, lease ID, decision/outcome and
 correlation metadata to join issuer and verifier records. Middleware
 `dispatch_returned_unverified` is not a backend acceptance assertion.
-Correlate gateway route outcomes with backend `accepted=true` and business
+Correlate gateway route outcomes with backend `accepted=true` and action
 result evidence; a returned gateway response alone does not prove side-effect
 completion. Early authentication, scope or runtime-resolution
 failures may occur before hosted routes create an audit record.
 
 Reserved token keys are redacted recursively. Ordinary input fields,
 including a ticket title, are not generally masked. Do not log private
-business content without your own minimization/redaction policy. Do not
+private content without your own minimization/redaction policy. Do not
 commit captured logs, approval records or operational configuration.
 The first-policy export contains synthetic data only.
 

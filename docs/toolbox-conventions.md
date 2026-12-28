@@ -49,7 +49,7 @@ not an Azure role assignment or network boundary.
 
 For the gateway/verifier path, distinguish upstream identity from the
 original caller whose lease is being verified. Carry reserved lease data
-separately from business inputs and remove it before input validation.
+separately from capability inputs and remove it before input validation.
 See [architecture](governance-design.md) for the execution-assertion flow.
 The current gateway/verifier is a custom reference implementation. A verifier
 profile does not supply or certify an alternative gateway adapter.

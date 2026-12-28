@@ -169,7 +169,7 @@ Production `Runtime.audit` prints JSON to stdout and retains only the last
 2,000 records in memory; there is no audit query API. Early authentication
 or runtime-resolution denials are not universally audited by the hosted
 routes. The example adds clearly labeled `offline-runtime` evidence for
-those local checks. Named tokens are masked; arbitrary business inputs are
+those local checks. Named tokens are masked; arbitrary capability inputs are
 **not** comprehensively redacted. Use only synthetic inputs here.
 
 ## 8. Require approval without changing policy semantics

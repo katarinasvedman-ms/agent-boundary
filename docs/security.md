@@ -6,7 +6,7 @@ certification, a sandbox or a complete production deployment.
 
 ## Trust and execution boundaries
 
-- Treat agent requests, model output and business arguments as untrusted.
+- Treat agent requests, model output and capability arguments as untrusted.
   Caller identity, permissions, scopes, risk ceilings, approval authority
   and deployment bindings must come from trusted configuration and systems.
 - Discovery is optional. Exact capability identity and enforcement remain
@@ -23,7 +23,7 @@ certification, a sandbox or a complete production deployment.
   storage and separate identities for issuer, verifier and backend.
 
 An agent's permission to edit files or run commands in a local sandbox grants
-no authority over an external business system. Conversely, an exact-call
+no authority over an external system. Conversely, an exact-call
 approval grants no general network or sandbox privilege. Prevent agents from
 using direct credentials, alternate routes or unrestricted egress to bypass
 the governed path. Agent Boundary does not install those network controls.
@@ -52,7 +52,7 @@ independent conformance service or claim a passing external assessment.
 
 Preserve exact scoped references, decision outcomes and useful correlation
 metadata. The runtime recursively masks named reserved credential/token
-keys; it does **not** redact arbitrary business inputs, identity or approver
+keys; it does **not** redact arbitrary capability inputs, identity or approver
 data. Operators own additional minimization and private retention. Audit records
 are evidence, not execution authority; collecting them does not replace
 policy checks, approval verification or the replay ledger.
@@ -65,12 +65,12 @@ audit creation. Use separately collected access/security logs as needed.
 See [policy lifecycle](policies/policy-lifecycle.md#audit-and-evidence).
 
 Use synthetic catalog entries and placeholder bindings in public examples.
-Keep real approvals, migration bundles, endpoint inventories, logs, customer
+Keep real approvals, migration bundles, endpoint inventories, logs, sensitive
 data, private telemetry and work reports outside the public tree. Ignored
 `.artifacts/` is suitable for local evidence, but is not access-controlled
 storage and must not be used to share secrets.
 
-Before adapting to business systems, follow [setup and deployment](setup.md),
+Before adapting to external systems, follow [setup and deployment](setup.md),
 review the [architecture](governance-design.md) and configure the
 [capability and lease contract](contract.md#call-authorization-and-approvals).
 Obtain real approval and independent deployment verification before enabling

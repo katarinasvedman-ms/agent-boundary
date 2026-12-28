@@ -2,7 +2,7 @@
 
 Agent Boundary provides governed capability discovery and execution for AI
 agents. The Capability Registry is its metadata and binding component, not
-the whole solution.
+the whole pattern.
 
 ## One-page architecture
 
@@ -10,7 +10,7 @@ the whole solution.
 %%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, sans-serif", "fontSize": "16px"}, "flowchart": {"wrappingWidth": 260, "nodeSpacing": 30, "rankSpacing": 35}}}%%
 flowchart TD
     accTitle: Agent Boundary architecture and trust boundaries
-    accDescr: Host-controlled agent work sends external business calls through trusted capability resolution, policy, leases and a custom gateway to the backend. Discovery is optional and independent conformance is separate.
+    accDescr: Host-controlled agent work sends external capability calls through trusted identity resolution, policy, leases and a custom gateway to the backend. Discovery is optional and independent conformance is separate.
     subgraph HOST["Agent host: local autonomy"]
         A["Agent planning<br/>Local sandbox tools"]
     end
@@ -74,19 +74,20 @@ The Copilot SDK adapter materializes selected skills in temporary directories.
 The MAF adapter handles final tool invocation. Application policy and caller
 context belong outside the shared registry core.
 
-## Local operations and external business capabilities
+## Local operations and external capabilities
 
 Editing a workspace, running a local test or manipulating sandbox files is
 governed by the agent host, not automatically by Agent Boundary. External
-business reads, writes and handoffs must use the governed execution route
+capability reads, writes and handoffs must use the governed execution route
 when included in the deployment's protected capability set. A local command
-that calls a business system directly is not exempt merely because it began
+that calls an external system directly is not exempt merely because it began
 inside a sandbox.
 
-The accelerator does not discover or intercept every network path. Operators
-must restrict direct credentials, egress and backend access so an agent cannot
-bypass enforcement. Local sandbox permission is not business authorization.
-Conversely, approval of one business call does not grant general sandbox or
+The reference implementation does not discover or intercept every network path.
+Operators must restrict direct credentials, egress and backend access so an
+agent cannot bypass enforcement. Local sandbox permission is not
+external-system authorization.
+Conversely, approval of one capability call does not grant general sandbox or
 network privileges.
 
 ## Exact-call leases
@@ -98,7 +99,7 @@ network privileges.
 flowchart TD
     accTitle: Policy decision and execution flow
     accDescr: Authentication and exact reference resolution precede caller and policy checks. Approval and a lease are required where applicable, and gateway and backend verify before execution.
-    R["External business action<br/>Exact capability reference"] --> I["Authenticate trusted caller<br/>Resolve tuple and pins"]
+    R["External capability action<br/>Exact reference"] --> I["Authenticate trusted caller<br/>Resolve tuple and pins"]
     I --> C{"Caller scope/risk<br/>and policy allow?"}
     C -- No --> D["Deny: do not dispatch"]
     C -- Yes --> A{"Required trusted<br/>approver present?"}
@@ -127,7 +128,7 @@ flowchart TD
 This is a conceptual execution trace, not an automated approval service.
 Selection filtering is not the execution decision. Early authentication or
 resolution failures can precede route-specific audit emission. Local skill
-loading is a separate, selection-controlled path, not a backend business call.
+loading is a separate, selection-controlled path, not a backend capability call.
 
 MAF middleware evaluates deterministic policy before signing a short-lived
 lease. A lease binds capability `(id, scope, version)`, registry pin, canonical
@@ -159,7 +160,7 @@ unsigned call.
 
 The custom gateway/verifier in `gateway` is the current implementation.
 Its direct and provider-facing paths demonstrate the enforcement architecture;
-they are not separate certified gateway products.
+they are not separate certified gateway implementations.
 
 The reference `/mcp` gateway validates the caller, evaluates the exact call,
 verifies/consumes required leases and forwards through a pinned Toolbox
@@ -170,7 +171,7 @@ The provider-facing verifier exposes `/provider/mcp/general` and
 call these endpoints. The original caller is recovered from the signed lease,
 not from the upstream transport identity.
 
-The verifier strips `_capability_lease` from business arguments and validates
+The verifier strips `_capability_lease` from capability arguments and validates
 the exact lease. The consumer's `/execution-assertions` endpoint independently
 verifies it before signing a distinct, at-most-30-second execution assertion.
 The backend requires that assertion and its matching lease; a transport
@@ -185,7 +186,7 @@ An operator could integrate an upstream gateway, including Azure AI Gateway,
 with this verifier contract. Such an integration must establish its own
 authentication, routing and bypass prevention. Alternative gateway adapters
 are future architecture: none is supplied or certified as an interchangeable
-implementation by this accelerator.
+implementation of this pattern.
 
 The A2A example follows the same contract and lease checks through `/handoff`
 and `/a2a`. Existing external handoff implementations can use the adapter
@@ -204,7 +205,7 @@ applicable requirements, deployment and actual enforcement boundaries.
 No independent conformance result or gateway certification is claimed here.
 
 Audit records preserve the exact scoped identity and decision outcome while
-redacting named reserved credential/token fields, **not arbitrary business
+redacting named reserved credential/token fields, **not arbitrary capability
 inputs**. `Runtime.audit` prints JSON to stdout and retains only 2,000 records
 in memory; it is not a persistent audit/query service. Not every early denial
 has a route audit record. An audit event is evidence, not an approval or a
